@@ -1,0 +1,27 @@
+{
+  "title": {
+    "en": "New firmware is available"
+  },
+  "hint": {
+    "en": "Starts once for every new version."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=hub"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "version",
+      "type": "string",
+      "title": {
+        "en": "Version"
+      },
+      "example": {
+        "en": "2.3.0"
+      }
+    }
+  ]
+}

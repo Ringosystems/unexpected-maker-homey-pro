@@ -2,6 +2,7 @@
 
 const Homey = require('homey');
 
+const { FirmwareReleases } = require('./lib/FirmwareReleases');
 const HubError = require('./lib/HubError');
 const HubManager = require('./lib/HubManager');
 const { withTranslatedErrors } = require('./lib/translateError');
@@ -17,6 +18,7 @@ class UnexpectedMakerApp extends Homey.App {
       log: (...args) => this.log(...args),
       error: (...args) => this.error(...args),
     });
+    this.firmware = new FirmwareReleases();
     this.registerFlowCards();
     this.log('Unexpected Maker app started');
   }

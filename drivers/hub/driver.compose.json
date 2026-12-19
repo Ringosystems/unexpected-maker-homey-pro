@@ -14,7 +14,9 @@
     "measure_humidity",
     "measure_signal_strength",
     "hub_uptime",
-    "alarm_connectivity"
+    "alarm_connectivity",
+    "button.check_firmware",
+    "button.install_firmware"
   ],
   "capabilitiesOptions": {
     "measure_current": {
@@ -37,6 +39,24 @@
     },
     "measure_humidity": {
       "decimals": 1
+    },
+    "button.check_firmware": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Check for firmware updates"
+      },
+      "desc": {
+        "en": "Looks up the newest firmware that Unexpected Maker has published. Homey shows the result in the Timeline."
+      }
+    },
+    "button.install_firmware": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Install the firmware update"
+      },
+      "desc": {
+        "en": "Check for firmware updates first. The hub restarts, so everything plugged into it loses power for a moment. Make sure that nothing is being saved to a USB drive."
+      }
     }
   },
   "settings": [
@@ -78,6 +98,41 @@
     {
       "type": "group",
       "label": {
+        "en": "Firmware"
+      },
+      "children": [
+        {
+          "id": "info_firmware",
+          "type": "label",
+          "label": {
+            "en": "Installed version"
+          },
+          "value": "-"
+        },
+        {
+          "id": "info_firmware_latest",
+          "type": "label",
+          "label": {
+            "en": "Newest version"
+          },
+          "value": "-"
+        },
+        {
+          "id": "firmware_check",
+          "type": "checkbox",
+          "label": {
+            "en": "Check for updates every day"
+          },
+          "value": true,
+          "hint": {
+            "en": "Homey contacts GitHub, where Unexpected Maker publishes the firmware. Homey never installs new firmware by itself."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
         "en": "Information"
       },
       "children": [
@@ -94,14 +149,6 @@
           "type": "label",
           "label": {
             "en": "MAC address"
-          },
-          "value": "-"
-        },
-        {
-          "id": "info_firmware",
-          "type": "label",
-          "label": {
-            "en": "Firmware version"
           },
           "value": "-"
         }

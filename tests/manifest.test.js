@@ -18,7 +18,7 @@ test('every Flow card in the manifest has a listener, and the other way around',
   t.after(() => app.stop());
   const registered = Object.values(app.homey.cards).filter((card) => card.run).map((card) => card.id).sort();
   assert.deepEqual(registered, [...ids('.homeycompose/flow/actions'), ...ids('.homeycompose/flow/conditions')].sort());
-  const source = read('drivers/port/device.js');
+  const source = read('drivers/port/device.js') + read('lib/FirmwareUpdater.js');
   for (const id of ids('.homeycompose/flow/triggers')) assert.ok(source.includes(`'${id}'`), id);
 });
 

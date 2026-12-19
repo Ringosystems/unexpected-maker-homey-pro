@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.ringosystems.unexpectedmakerhub",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -41,6 +41,34 @@
   "permissions": [],
   "flow": {
     "triggers": [
+      {
+        "title": {
+          "en": "New firmware is available"
+        },
+        "hint": {
+          "en": "Starts once for every new version."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "version",
+            "type": "string",
+            "title": {
+              "en": "Version"
+            },
+            "example": {
+              "en": "2.3.0"
+            }
+          }
+        ],
+        "id": "hub_firmware_available"
+      },
       {
         "title": {
           "en": "A device was plugged in"
@@ -493,7 +521,9 @@
         "measure_humidity",
         "measure_signal_strength",
         "hub_uptime",
-        "alarm_connectivity"
+        "alarm_connectivity",
+        "button.check_firmware",
+        "button.install_firmware"
       ],
       "capabilitiesOptions": {
         "measure_current": {
@@ -516,6 +546,24 @@
         },
         "measure_humidity": {
           "decimals": 1
+        },
+        "button.check_firmware": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Check for firmware updates"
+          },
+          "desc": {
+            "en": "Looks up the newest firmware that Unexpected Maker has published. Homey shows the result in the Timeline."
+          }
+        },
+        "button.install_firmware": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Install the firmware update"
+          },
+          "desc": {
+            "en": "Check for firmware updates first. The hub restarts, so everything plugged into it loses power for a moment. Make sure that nothing is being saved to a USB drive."
+          }
         }
       },
       "settings": [
@@ -557,6 +605,41 @@
         {
           "type": "group",
           "label": {
+            "en": "Firmware"
+          },
+          "children": [
+            {
+              "id": "info_firmware",
+              "type": "label",
+              "label": {
+                "en": "Installed version"
+              },
+              "value": "-"
+            },
+            {
+              "id": "info_firmware_latest",
+              "type": "label",
+              "label": {
+                "en": "Newest version"
+              },
+              "value": "-"
+            },
+            {
+              "id": "firmware_check",
+              "type": "checkbox",
+              "label": {
+                "en": "Check for updates every day"
+              },
+              "value": true,
+              "hint": {
+                "en": "Homey contacts GitHub, where Unexpected Maker publishes the firmware. Homey never installs new firmware by itself."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
             "en": "Information"
           },
           "children": [
@@ -573,14 +656,6 @@
               "type": "label",
               "label": {
                 "en": "MAC address"
-              },
-              "value": "-"
-            },
-            {
-              "id": "info_firmware",
-              "type": "label",
-              "label": {
-                "en": "Firmware version"
               },
               "value": "-"
             }

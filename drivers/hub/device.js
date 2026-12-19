@@ -1,11 +1,25 @@
 'use strict';
 
+const FirmwareUpdater = require('../../lib/FirmwareUpdater');
 const HubDevice = require('../../lib/HubDevice');
+const { withTranslatedErrors } = require('../../lib/translateError');
+
+const FIRMWARE_BUTTONS = ['button.check_firmware', 'button.install_firmware'];
 
 class SmartHubDevice extends HubDevice {
 
   async onInit() {
+    await this.addFirmwareButtons();
     await super.onInit();
+    this.updater = new FirmwareUpdater(this, /** @type {any} */ (this.homey.app).firmware);
+    this.registerCapabilityListener('button.check_firmware', withTranslatedErrors(this.homey, async () => {
+      await this.updater.check({ manual: true });
+    }));
+    this.registerCapabilityListener('button.install_firmware', withTranslatedErrors(this.homey, async () => {
+      await this.updater.install();
+    }));
+    if (this.getSetting('firmware_check') !== false) this.updater.start();
+
     this.onConnected = () => {
       this.setValues({ alarm_connectivity: false }).catch(this.error);
     };
@@ -16,6 +30,21 @@ class SmartHubDevice extends HubDevice {
     this.hub.on('offline', this.onDisconnected);
     if (this.hub.online === true) this.onConnected();
     if (this.hub.online === false) this.onDisconnected();
+  }
+
+  /** Hubs that were added before version 1.1.0 do not have these yet. */
+  async addFirmwareButtons() {
+    for (const id of FIRMWARE_BUTTONS.filter((button) => !this.hasCapability(button))) {
+      await this.addCapability(id);
+      await this.setCapabilityOptions(id, this.driver.manifest.capabilitiesOptions[id]);
+    }
+  }
+
+  async onSettings(event) {
+    await super.onSettings(event);
+    if (!event.changedKeys.includes('firmware_check')) return;
+    if (event.newSettings.firmware_check) this.updater.start();
+    else this.updater.stop();
   }
 
   async applyState() {
@@ -47,6 +76,7 @@ class SmartHubDevice extends HubDevice {
   }
 
   disconnect() {
+    this.updater?.stop();
     this.hub?.off('online', this.onConnected);
     this.hub?.off('offline', this.onDisconnected);
     super.disconnect();

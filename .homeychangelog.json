@@ -1,5 +1,8 @@
 {
   "1.0.0": {
     "en": "First release. Control and measure every port of your Smart USB Hub with Homey."
+  },
+  "1.1.0": {
+    "en": "Homey can now tell you about new firmware for your hub, and install it."
   }
 }

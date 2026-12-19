@@ -4,10 +4,15 @@
     "no_power": "The hub has no 5V power supply, so its ports can not deliver power.",
     "schedule_none": "None",
     "schedule_on": "On, __time__",
-    "schedule_off": "Off, __time__"
+    "schedule_off": "Off, __time__",
+    "updating": "Installing new firmware: __progress__%. Do not disconnect the hub."
   },
   "notifications": {
-    "restore_failed": "**USB port __port__** could not be turned back on after a power-cycle. Homey keeps trying."
+    "restore_failed": "**USB port __port__** could not be turned back on after a power-cycle. Homey keeps trying.",
+    "firmware_available": "Firmware **__version__** is available for **__name__**. You can install it from the maintenance actions in the device settings.",
+    "firmware_up_to_date": "**__name__** has the newest firmware (__version__).",
+    "firmware_installed": "**__name__** now runs firmware **__version__**.",
+    "firmware_failed": "Firmware __version__ could not be installed on **__name__**. __reason__"
   },
   "pair": {
     "title": "Looking for your hub",
@@ -41,6 +46,17 @@
     "unknown_settings": "The hub does not have these settings: __settings__",
     "settings_ignored": "The hub did not accept these settings: __settings__",
     "invalid_schedules": "The schedules must contain a list for each of the six ports.",
-    "schedule_conflicts": "The schedules are saved, but the hub skips some that conflict. Number of skipped schedules: __count__"
+    "schedule_conflicts": "The schedules are saved, but the hub skips some that conflict. Number of skipped schedules: __count__",
+    "firmware_check_failed": "Homey could not look up the newest firmware. Check the internet connection and try again later.",
+    "firmware_download_failed": "The firmware could not be downloaded. Check the internet connection and try again.",
+    "firmware_not_verified": "The firmware is not the same as the file that Unexpected Maker published, so Homey did not install it.",
+    "firmware_unsuitable": "Homey can not install this firmware over Wi-Fi. Install it with a USB cable instead.",
+    "firmware_unknown": "Homey does not recognise the firmware version of the hub.",
+    "firmware_check_first": "Check for firmware updates first, so you know which version will be installed.",
+    "update_running": "New firmware is being installed on the hub. Wait until it is finished.",
+    "update_refused": "The hub did not respond to the update. It still has its current firmware. Restart the hub and try again.",
+    "update_interrupted": "The update was interrupted. The hub still has its current firmware, so you can try again.",
+    "update_not_applied": "The hub received the update, but still runs its old firmware. Try again.",
+    "update_no_return": "The hub did not come back after the update. Disconnect it from power, connect it again and check its web page."
   }
 }

@@ -37,6 +37,8 @@ class Device extends SimpleClass {
     const defaults = manifest.settings.flatMap((setting) => setting.children ?? setting)
       .map(({ id, value }) => [id, value]);
     this.homey = homey;
+    this.driver = { manifest };
+    this.options = {};
     this.data = data;
     this.settings = { ...Object.fromEntries(defaults), ...settings };
     this.store = { ...store };
@@ -44,6 +46,10 @@ class Device extends SimpleClass {
     this.listeners_ = {};
     this.available = true;
     this.warning = null;
+  }
+
+  getName() {
+    return 'My hub';
   }
 
   getData() {
@@ -69,6 +75,14 @@ class Device extends SimpleClass {
   async setStoreValue(key, value) {
     this.storeWrites = (this.storeWrites ?? 0) + 1;
     this.store[key] = value;
+  }
+
+  async addCapability(id) {
+    this.values[id] = null;
+  }
+
+  async setCapabilityOptions(id, options) {
+    this.options[id] = options;
   }
 
   hasCapability(id) {
@@ -151,8 +165,9 @@ function createHomey({ settings = {} } = {}) {
         cards[id].run = listener;
       },
     };
-    cards[id].trigger ??= async (device) => {
+    cards[id].trigger ??= async (device, tokens) => {
       cards[id].triggered.push(device);
+      cards[id].tokens = tokens;
     };
     return cards[id];
   };

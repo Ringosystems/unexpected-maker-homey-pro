@@ -1,0 +1,9 @@
+tests/
+docs/
+README.md
+.eslintrc.json
+tsconfig.json
+tsconfig.eslint.json
+.gitignore
+package-lock.json
+*.zip

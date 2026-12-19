@@ -1,0 +1,46 @@
+{
+  "device": {
+    "offline": "The hub is not responding. Check that it has power and is connected to Wi-Fi.",
+    "no_power": "The hub has no 5V power supply, so its ports can not deliver power.",
+    "schedule_none": "None",
+    "schedule_on": "On, __time__",
+    "schedule_off": "Off, __time__"
+  },
+  "notifications": {
+    "restore_failed": "**USB port __port__** could not be turned back on after a power-cycle. Homey keeps trying."
+  },
+  "pair": {
+    "title": "Looking for your hub",
+    "searching": "Searching your network…",
+    "port": "Port __number__",
+    "not_found_title": "No hub found",
+    "not_found": "Check that the hub has power and is connected to the same network as Homey, and then search again.",
+    "all_added_title": "Nothing new found",
+    "all_added": "Everything Homey found on your network has already been added.",
+    "retry": "Search again",
+    "address": "On another network? Enter the IP address or hostname of the hub",
+    "connect": "Connect"
+  },
+  "errors": {
+    "unreachable": "The hub is not responding. Check that it has power and is connected to Wi-Fi.",
+    "invalid_response": "The hub sent a reply that Homey does not understand.",
+    "rejected": "The hub refused this: __reason__",
+    "unsupported": "The firmware of the hub does not support this. Update the hub and try again.",
+    "not_applied": "The hub did not apply the change. Try again.",
+    "not_a_hub": "This is not a Smart USB Hub by Unexpected Maker.",
+    "different_hub": "There is a different hub at this address.",
+    "firmware_too_old": "Homey can not identify this hub. Update it to firmware 2.3.0 or later and try again.",
+    "invalid_address": "Enter a valid IP address or hostname, such as 192.168.1.20 or usb-hub.local.",
+    "invalid_seconds": "Enter a number of seconds from __min__ to __max__.",
+    "port_already_off": "The port is already off, so it can not be power-cycled.",
+    "ports_already_off": "All ports are already off, so there is nothing to power-cycle.",
+    "restore_pending": "The port could not be turned back on yet. Homey keeps trying.",
+    "invalid_json": "This is not valid JSON.",
+    "invalid_settings": "The settings must be grouped, for example {\"leds\":{\"brightness\":50}}.",
+    "wifi_not_allowed": "Change the Wi-Fi settings on the web page of the hub. A mistake here would disconnect it from Homey.",
+    "unknown_settings": "The hub does not have these settings: __settings__",
+    "settings_ignored": "The hub did not accept these settings: __settings__",
+    "invalid_schedules": "The schedules must contain a list for each of the six ports.",
+    "schedule_conflicts": "The schedules are saved, but the hub skips some that conflict. Number of skipped schedules: __count__"
+  }
+}

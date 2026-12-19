@@ -1,0 +1,3 @@
+Is your router stuck again, is a USB stick on your home server not responding, or does a lamp stay on all night because it has no switch of its own? With the Smart USB Hub by Unexpected Maker you can control the power of every USB port separately, and this app brings those ports to Homey. Turn off what you do not need, see how much power each device uses, or let a Flow restart a device by itself when it stops responding.
+
+Every port is a device of its own, so you only add the ports you want to use and give each one the name of what is plugged into it. Homey talks to the hub directly over your own network, without an account or the cloud.

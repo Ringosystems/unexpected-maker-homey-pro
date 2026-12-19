@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Next scheduled change"
+  },
+  "insights": false,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

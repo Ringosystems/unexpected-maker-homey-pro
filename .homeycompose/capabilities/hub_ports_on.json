@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Ports turned on"
+  },
+  "decimals": 0,
+  "min": 0,
+  "max": 6,
+  "insights": true,
+  "chartType": "stepLine",
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

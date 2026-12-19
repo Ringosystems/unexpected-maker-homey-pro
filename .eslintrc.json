@@ -1,0 +1,36 @@
+{
+  "root": true,
+  "extends": "athom/homey-app",
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "project": "./tsconfig.eslint.json"
+  },
+  "rules": {
+    "max-len": [
+      "warn",
+      {
+        "code": 140,
+        "ignoreStrings": true,
+        "ignoreTemplateLiterals": true,
+        "ignoreRegExpLiterals": true
+      }
+    ],
+    "camelcase": "off"
+  },
+  "overrides": [
+    {
+      "files": [
+        "tests/**/*.js"
+      ],
+      "rules": {
+        "max-len": "off",
+        "global-require": "off",
+        "max-classes-per-file": "off",
+        "import/no-dynamic-require": "off",
+        "no-await-in-loop": "off",
+        "@typescript-eslint/no-floating-promises": "off",
+        "homey-app/global-timers": "off"
+      }
+    }
+  ]
+}

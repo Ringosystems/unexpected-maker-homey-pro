@@ -1,0 +1,45 @@
+{
+  "title": {
+    "en": "Set the power mode"
+  },
+  "titleFormatted": {
+    "en": "Set the power mode to [[mode]]"
+  },
+  "hint": {
+    "en": "Choosing to turn on at startup, or while a device is plugged in, can turn the port on right away."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=port"
+    },
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "title": {
+        "en": "Power mode"
+      },
+      "values": [
+        {
+          "id": "manual",
+          "title": {
+            "en": "Manual"
+          }
+        },
+        {
+          "id": "boot",
+          "title": {
+            "en": "On when the hub starts"
+          }
+        },
+        {
+          "id": "connect",
+          "title": {
+            "en": "On while a device is plugged in"
+          }
+        }
+      ]
+    }
+  ]
+}

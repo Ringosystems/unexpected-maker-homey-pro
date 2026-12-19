@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Power-cycle"
+  },
+  "titleFormatted": {
+    "en": "Power-cycle with [[seconds]] seconds off"
+  },
+  "hint": {
+    "en": "Turns the port off and back on. Does nothing to a port that is already off. When the power is off for more than 5 seconds, the Flow continues before it is back on."
+  },
+  "highlight": true,
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=port"
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "title": {
+        "en": "Seconds without power"
+      },
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "value": 5,
+      "placeholder": {
+        "en": "5"
+      }
+    }
+  ]
+}

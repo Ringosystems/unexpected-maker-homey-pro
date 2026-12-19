@@ -1,0 +1,64 @@
+{
+  "title": {
+    "en": "Set which ports turn on at startup"
+  },
+  "titleFormatted": {
+    "en": "Turn on [[ports]] when the hub starts"
+  },
+  "hint": {
+    "en": "The other ports will no longer turn on when the hub starts. The chosen ports also turn on right away."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=hub"
+    },
+    {
+      "name": "ports",
+      "type": "multiselect",
+      "title": {
+        "en": "Ports"
+      },
+      "conjunction": "and",
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "Port 1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "Port 2"
+          }
+        },
+        {
+          "id": "3",
+          "title": {
+            "en": "Port 3"
+          }
+        },
+        {
+          "id": "4",
+          "title": {
+            "en": "Port 4"
+          }
+        },
+        {
+          "id": "5",
+          "title": {
+            "en": "Port 5"
+          }
+        },
+        {
+          "id": "6",
+          "title": {
+            "en": "Port 6"
+          }
+        }
+      ]
+    }
+  ]
+}

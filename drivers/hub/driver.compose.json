@@ -1,0 +1,111 @@
+{
+  "$extends": [
+    "defaults"
+  ],
+  "name": {
+    "en": "Smart USB Hub"
+  },
+  "class": "other",
+  "capabilities": [
+    "hub_ports_on",
+    "hub_total_power",
+    "measure_current",
+    "measure_temperature",
+    "measure_humidity",
+    "measure_signal_strength",
+    "hub_uptime",
+    "alarm_connectivity"
+  ],
+  "capabilitiesOptions": {
+    "measure_current": {
+      "title": {
+        "en": "Total current"
+      },
+      "decimals": 3
+    },
+    "measure_signal_strength": {
+      "title": {
+        "en": "Wi-Fi signal"
+      },
+      "units": {
+        "en": "dBm"
+      },
+      "decimals": 0
+    },
+    "measure_temperature": {
+      "decimals": 1
+    },
+    "measure_humidity": {
+      "decimals": 1
+    }
+  },
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Connection"
+      },
+      "children": [
+        {
+          "id": "poll_seconds",
+          "type": "number",
+          "label": {
+            "en": "Update interval"
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "units": {
+            "en": "seconds"
+          },
+          "hint": {
+            "en": "How often Homey checks the hub for changes. Applies to the hub and all of its ports."
+          }
+        },
+        {
+          "id": "address",
+          "type": "text",
+          "label": {
+            "en": "Fixed address"
+          },
+          "value": "",
+          "hint": {
+            "en": "Leave this empty to let Homey find the hub automatically, even when its IP address changes. Only enter an IP address or hostname when the hub is on another network. Applies to the hub and all of its ports."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Information"
+      },
+      "children": [
+        {
+          "id": "info_address",
+          "type": "label",
+          "label": {
+            "en": "Current address"
+          },
+          "value": "-"
+        },
+        {
+          "id": "info_mac",
+          "type": "label",
+          "label": {
+            "en": "MAC address"
+          },
+          "value": "-"
+        },
+        {
+          "id": "info_firmware",
+          "type": "label",
+          "label": {
+            "en": "Firmware version"
+          },
+          "value": "-"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": {
+    "en": "Apply hub settings"
+  },
+  "titleFormatted": {
+    "en": "Apply hub settings from [[json]]"
+  },
+  "hint": {
+    "en": "For advanced users. Changes the given settings and leaves the others as they are. Wi-Fi settings can not be changed here."
+  },
+  "advanced": true,
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=hub"
+    },
+    {
+      "name": "json",
+      "type": "text",
+      "title": {
+        "en": "Settings"
+      },
+      "placeholder": {
+        "en": "{\"leds\":{\"brightness\":50}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,807 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.ringosystems.unexpectedmakerhub",
+  "version": "1.0.0",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Unexpected Maker"
+  },
+  "description": {
+    "en": "Power on your terms, one USB port at a time"
+  },
+  "category": [
+    "tools",
+    "energy"
+  ],
+  "tags": {
+    "en": [
+      "usb",
+      "hub",
+      "usb hub",
+      "power cycle",
+      "usb-c",
+      "reboot",
+      "smart usb hub"
+    ]
+  },
+  "brandColor": "#17607A",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Ringo Systems"
+  },
+  "permissions": [],
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "A device was plugged in"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=port"
+          }
+        ],
+        "id": "port_plugged_in"
+      },
+      {
+        "title": {
+          "en": "The device was unplugged"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=port"
+          }
+        ],
+        "id": "port_unplugged"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "A device !{{is|is not}} plugged in"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=port"
+          }
+        ],
+        "id": "port_is_occupied"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Turn all ports off"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          }
+        ],
+        "id": "hub_all_off"
+      },
+      {
+        "title": {
+          "en": "Turn all ports on"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          }
+        ],
+        "id": "hub_all_on"
+      },
+      {
+        "title": {
+          "en": "Apply hub settings"
+        },
+        "titleFormatted": {
+          "en": "Apply hub settings from [[json]]"
+        },
+        "hint": {
+          "en": "For advanced users. Changes the given settings and leaves the others as they are. Wi-Fi settings can not be changed here."
+        },
+        "advanced": true,
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          },
+          {
+            "name": "json",
+            "type": "text",
+            "title": {
+              "en": "Settings"
+            },
+            "placeholder": {
+              "en": "{\"leds\":{\"brightness\":50}}"
+            }
+          }
+        ],
+        "id": "hub_apply_settings"
+      },
+      {
+        "title": {
+          "en": "Power-cycle all ports"
+        },
+        "titleFormatted": {
+          "en": "Power-cycle all ports with [[seconds]] seconds off"
+        },
+        "hint": {
+          "en": "Turns the ports that are on off and back on. Ports that are off stay off. When the power is off for more than 5 seconds, the Flow continues before it is back on."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "title": {
+              "en": "Seconds without power"
+            },
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "value": 5,
+            "placeholder": {
+              "en": "5"
+            }
+          }
+        ],
+        "id": "hub_cycle_all"
+      },
+      {
+        "title": {
+          "en": "Detect the location and time zone"
+        },
+        "hint": {
+          "en": "The hub looks up its location on the internet, to run its schedules at the right time."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          }
+        ],
+        "id": "hub_detect_location"
+      },
+      {
+        "title": {
+          "en": "Export the schedules"
+        },
+        "hint": {
+          "en": "Creates a tag with all schedules on the hub. Use it to save a backup, or to import them again later."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "schedules",
+            "type": "string",
+            "title": {
+              "en": "Schedules"
+            },
+            "example": {
+              "en": "{\"ports\":[[],[],[],[],[],[]]}"
+            }
+          }
+        ],
+        "id": "hub_export_schedules"
+      },
+      {
+        "title": {
+          "en": "Import schedules"
+        },
+        "titleFormatted": {
+          "en": "Import schedules from [[json]]"
+        },
+        "hint": {
+          "en": "Replaces all schedules on the hub. Export the current schedules first, so you can restore them."
+        },
+        "advanced": true,
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          },
+          {
+            "name": "json",
+            "type": "text",
+            "title": {
+              "en": "Schedules"
+            },
+            "placeholder": {
+              "en": "{\"ports\":[[],[],[],[],[],[]]}"
+            }
+          }
+        ],
+        "id": "hub_import_schedules"
+      },
+      {
+        "title": {
+          "en": "Set which ports turn on at startup"
+        },
+        "titleFormatted": {
+          "en": "Turn on [[ports]] when the hub starts"
+        },
+        "hint": {
+          "en": "The other ports will no longer turn on when the hub starts. The chosen ports also turn on right away."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          },
+          {
+            "name": "ports",
+            "type": "multiselect",
+            "title": {
+              "en": "Ports"
+            },
+            "conjunction": "and",
+            "values": [
+              {
+                "id": "1",
+                "title": {
+                  "en": "Port 1"
+                }
+              },
+              {
+                "id": "2",
+                "title": {
+                  "en": "Port 2"
+                }
+              },
+              {
+                "id": "3",
+                "title": {
+                  "en": "Port 3"
+                }
+              },
+              {
+                "id": "4",
+                "title": {
+                  "en": "Port 4"
+                }
+              },
+              {
+                "id": "5",
+                "title": {
+                  "en": "Port 5"
+                }
+              },
+              {
+                "id": "6",
+                "title": {
+                  "en": "Port 6"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "hub_set_startup_ports"
+      },
+      {
+        "title": {
+          "en": "Set the web page theme"
+        },
+        "titleFormatted": {
+          "en": "Set the web page theme to [[theme]]"
+        },
+        "hint": {
+          "en": "Changes how the web page of the hub looks."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=hub"
+          },
+          {
+            "name": "theme",
+            "type": "dropdown",
+            "title": {
+              "en": "Theme"
+            },
+            "values": [
+              {
+                "id": "light",
+                "title": {
+                  "en": "Light"
+                }
+              },
+              {
+                "id": "dark",
+                "title": {
+                  "en": "Dark"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "hub_set_theme"
+      },
+      {
+        "title": {
+          "en": "Power-cycle"
+        },
+        "titleFormatted": {
+          "en": "Power-cycle with [[seconds]] seconds off"
+        },
+        "hint": {
+          "en": "Turns the port off and back on. Does nothing to a port that is already off. When the power is off for more than 5 seconds, the Flow continues before it is back on."
+        },
+        "highlight": true,
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=port"
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "title": {
+              "en": "Seconds without power"
+            },
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "value": 5,
+            "placeholder": {
+              "en": "5"
+            }
+          }
+        ],
+        "id": "port_cycle"
+      },
+      {
+        "title": {
+          "en": "Flash the port light"
+        },
+        "hint": {
+          "en": "Flashes the light of this port three times, so you can find it on the hub."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=port"
+          }
+        ],
+        "id": "port_identify"
+      },
+      {
+        "title": {
+          "en": "Set the power mode"
+        },
+        "titleFormatted": {
+          "en": "Set the power mode to [[mode]]"
+        },
+        "hint": {
+          "en": "Choosing to turn on at startup, or while a device is plugged in, can turn the port on right away."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=port"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Power mode"
+            },
+            "values": [
+              {
+                "id": "manual",
+                "title": {
+                  "en": "Manual"
+                }
+              },
+              {
+                "id": "boot",
+                "title": {
+                  "en": "On when the hub starts"
+                }
+              },
+              {
+                "id": "connect",
+                "title": {
+                  "en": "On while a device is plugged in"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "port_set_power_mode"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/hub/assets/images/small.png",
+        "large": "/drivers/hub/assets/images/large.png",
+        "xlarge": "/drivers/hub/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "search"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "name": {
+        "en": "Smart USB Hub"
+      },
+      "class": "other",
+      "capabilities": [
+        "hub_ports_on",
+        "hub_total_power",
+        "measure_current",
+        "measure_temperature",
+        "measure_humidity",
+        "measure_signal_strength",
+        "hub_uptime",
+        "alarm_connectivity"
+      ],
+      "capabilitiesOptions": {
+        "measure_current": {
+          "title": {
+            "en": "Total current"
+          },
+          "decimals": 3
+        },
+        "measure_signal_strength": {
+          "title": {
+            "en": "Wi-Fi signal"
+          },
+          "units": {
+            "en": "dBm"
+          },
+          "decimals": 0
+        },
+        "measure_temperature": {
+          "decimals": 1
+        },
+        "measure_humidity": {
+          "decimals": 1
+        }
+      },
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection"
+          },
+          "children": [
+            {
+              "id": "poll_seconds",
+              "type": "number",
+              "label": {
+                "en": "Update interval"
+              },
+              "value": 10,
+              "min": 5,
+              "max": 300,
+              "units": {
+                "en": "seconds"
+              },
+              "hint": {
+                "en": "How often Homey checks the hub for changes. Applies to the hub and all of its ports."
+              }
+            },
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "Fixed address"
+              },
+              "value": "",
+              "hint": {
+                "en": "Leave this empty to let Homey find the hub automatically, even when its IP address changes. Only enter an IP address or hostname when the hub is on another network. Applies to the hub and all of its ports."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Information"
+          },
+          "children": [
+            {
+              "id": "info_address",
+              "type": "label",
+              "label": {
+                "en": "Current address"
+              },
+              "value": "-"
+            },
+            {
+              "id": "info_mac",
+              "type": "label",
+              "label": {
+                "en": "MAC address"
+              },
+              "value": "-"
+            },
+            {
+              "id": "info_firmware",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ],
+      "id": "hub"
+    },
+    {
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/port/assets/images/small.png",
+        "large": "/drivers/port/assets/images/large.png",
+        "xlarge": "/drivers/port/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "search"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "name": {
+        "en": "USB Port"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff",
+        "measure_power",
+        "measure_current",
+        "measure_voltage",
+        "port_occupied",
+        "alarm_problem",
+        "port_next_schedule",
+        "button.identify"
+      ],
+      "capabilitiesOptions": {
+        "measure_current": {
+          "decimals": 3
+        },
+        "alarm_problem": {
+          "title": {
+            "en": "Overcurrent"
+          }
+        },
+        "button.identify": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Flash the port light"
+          },
+          "desc": {
+            "en": "Flashes the light of this port three times, so you can find it on the hub."
+          }
+        }
+      },
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection"
+          },
+          "children": [
+            {
+              "id": "poll_seconds",
+              "type": "number",
+              "label": {
+                "en": "Update interval"
+              },
+              "value": 10,
+              "min": 5,
+              "max": 300,
+              "units": {
+                "en": "seconds"
+              },
+              "hint": {
+                "en": "How often Homey checks the hub for changes. Applies to the hub and all of its ports."
+              }
+            },
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "Fixed address"
+              },
+              "value": "",
+              "hint": {
+                "en": "Leave this empty to let Homey find the hub automatically, even when its IP address changes. Only enter an IP address or hostname when the hub is on another network. Applies to the hub and all of its ports."
+              }
+            }
+          ]
+        }
+      ],
+      "id": "port"
+    }
+  ],
+  "capabilities": {
+    "hub_ports_on": {
+      "type": "number",
+      "title": {
+        "en": "Ports turned on"
+      },
+      "decimals": 0,
+      "min": 0,
+      "max": 6,
+      "insights": true,
+      "chartType": "stepLine",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "hub_total_power": {
+      "type": "number",
+      "title": {
+        "en": "Total power"
+      },
+      "desc": {
+        "en": "The power used by all ports together"
+      },
+      "units": {
+        "en": "W"
+      },
+      "decimals": 2,
+      "insights": true,
+      "chartType": "stepLine",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "hub_uptime": {
+      "type": "number",
+      "title": {
+        "en": "Uptime"
+      },
+      "desc": {
+        "en": "Time since the hub last started"
+      },
+      "units": {
+        "en": "h"
+      },
+      "decimals": 1,
+      "insights": false,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "port_next_schedule": {
+      "type": "string",
+      "title": {
+        "en": "Next scheduled change"
+      },
+      "insights": false,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "port_occupied": {
+      "type": "boolean",
+      "title": {
+        "en": "Device plugged in"
+      },
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "A device was plugged in"
+      },
+      "insightsTitleFalse": {
+        "en": "The device was unplugged"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    }
+  },
+  "discovery": {
+    "smart_usb_hub": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "http",
+        "protocol": "tcp"
+      },
+      "id": "{{name}}",
+      "conditions": [
+        [
+          {
+            "field": "txt.vendor",
+            "match": {
+              "type": "string",
+              "value": "unexpectedmaker"
+            }
+          },
+          {
+            "field": "txt.model",
+            "match": {
+              "type": "string",
+              "value": "smart-usb-hub"
+            }
+          }
+        ],
+        [
+          {
+            "field": "name",
+            "match": {
+              "type": "regex",
+              "value": "usb-?hub"
+            }
+          }
+        ]
+      ]
+    }
+  }
+}

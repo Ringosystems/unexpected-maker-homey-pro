@@ -1,0 +1,16 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Device plugged in"
+  },
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "A device was plugged in"
+  },
+  "insightsTitleFalse": {
+    "en": "The device was unplugged"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

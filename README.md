@@ -1,0 +1,45 @@
+# Unexpected Maker for Homey Pro
+
+Controls the six-port Smart USB Hub by Unexpected Maker from Homey Pro, over your local network.
+
+- Add the hub, and each USB port you want to use, as its own device.
+- Switch ports, power-cycle them, and see their power, current and voltage.
+- Start Flows when something is plugged in or unplugged.
+- Hubs are found automatically, and found again when their IP address changes.
+
+## Requirements
+
+- Homey Pro with Homey 12.9.0 or later.
+- A Smart USB Hub on the same network. Firmware 2.3.0 or later is recommended. Older firmware works with limits, see [Setup](docs/SETUP.md#older-hub-firmware).
+
+## Install from source
+
+You need [Node.js](https://nodejs.org/) 22 or later.
+
+```sh
+npm install --global homey
+homey login
+homey select
+homey app install
+```
+
+Run the last command in this folder. Then add the hub and its ports in the Homey app, as described in [Setup](docs/SETUP.md).
+
+## Good to know
+
+- The hub has no password or encryption. Anyone on your network can control it, so only use it on a network you trust, and never open it to the internet.
+- A port supplies at most 5 V at 680 mA (3.4 W). A stronger power adapter does not change that.
+- Deleting a device in Homey does not switch off the port or change the schedules on the hub.
+
+## Documentation
+
+- [Setup](docs/SETUP.md): adding devices, and what to do when something does not work
+- [Flows](docs/FLOWS.md): all Flow cards, with examples
+- [Hub API](docs/API-COVERAGE.md): which parts of the hub's API the app uses
+- [Development](docs/DEVELOPER.md): how the code is organised and tested
+
+## Credits and licence
+
+The code is available under the [MIT licence](LICENSE).
+
+The product images and icons were made from the case, circuit board and logo files that Unexpected Maker publishes in [um_smart_usb_hub_6](https://github.com/UnexpectedMaker/um_smart_usb_hub_6) under CERN-OHL-S v2. The name and logo belong to Unexpected Maker. This app is made by Ringo Systems and is not an official product of Unexpected Maker or Athom.

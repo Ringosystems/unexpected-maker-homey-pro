@@ -1,0 +1,75 @@
+{
+  "$extends": [
+    "defaults"
+  ],
+  "name": {
+    "en": "USB Port"
+  },
+  "class": "socket",
+  "capabilities": [
+    "onoff",
+    "measure_power",
+    "measure_current",
+    "measure_voltage",
+    "port_occupied",
+    "alarm_problem",
+    "port_next_schedule",
+    "button.identify"
+  ],
+  "capabilitiesOptions": {
+    "measure_current": {
+      "decimals": 3
+    },
+    "alarm_problem": {
+      "title": {
+        "en": "Overcurrent"
+      }
+    },
+    "button.identify": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Flash the port light"
+      },
+      "desc": {
+        "en": "Flashes the light of this port three times, so you can find it on the hub."
+      }
+    }
+  },
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Connection"
+      },
+      "children": [
+        {
+          "id": "poll_seconds",
+          "type": "number",
+          "label": {
+            "en": "Update interval"
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "units": {
+            "en": "seconds"
+          },
+          "hint": {
+            "en": "How often Homey checks the hub for changes. Applies to the hub and all of its ports."
+          }
+        },
+        {
+          "id": "address",
+          "type": "text",
+          "label": {
+            "en": "Fixed address"
+          },
+          "value": "",
+          "hint": {
+            "en": "Leave this empty to let Homey find the hub automatically, even when its IP address changes. Only enter an IP address or hostname when the hub is on another network. Applies to the hub and all of its ports."
+          }
+        }
+      ]
+    }
+  ]
+}

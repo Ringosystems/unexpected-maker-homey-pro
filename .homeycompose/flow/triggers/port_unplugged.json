@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "The device was unplugged"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=port"
+    }
+  ]
+}

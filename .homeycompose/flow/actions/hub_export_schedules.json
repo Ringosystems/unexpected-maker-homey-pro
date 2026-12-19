@@ -1,0 +1,27 @@
+{
+  "title": {
+    "en": "Export the schedules"
+  },
+  "hint": {
+    "en": "Creates a tag with all schedules on the hub. Use it to save a backup, or to import them again later."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=hub"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "schedules",
+      "type": "string",
+      "title": {
+        "en": "Schedules"
+      },
+      "example": {
+        "en": "{\"ports\":[[],[],[],[],[],[]]}"
+      }
+    }
+  ]
+}

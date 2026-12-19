@@ -1,0 +1,18 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Total power"
+  },
+  "desc": {
+    "en": "The power used by all ports together"
+  },
+  "units": {
+    "en": "W"
+  },
+  "decimals": 2,
+  "insights": true,
+  "chartType": "stepLine",
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

@@ -1,0 +1,15 @@
+{
+  "title": {
+    "en": "Flash the port light"
+  },
+  "hint": {
+    "en": "Flashes the light of this port three times, so you can find it on the hub."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=port"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": {
+    "en": "Import schedules"
+  },
+  "titleFormatted": {
+    "en": "Import schedules from [[json]]"
+  },
+  "hint": {
+    "en": "Replaces all schedules on the hub. Export the current schedules first, so you can restore them."
+  },
+  "advanced": true,
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=hub"
+    },
+    {
+      "name": "json",
+      "type": "text",
+      "title": {
+        "en": "Schedules"
+      },
+      "placeholder": {
+        "en": "{\"ports\":[[],[],[],[],[],[]]}"
+      }
+    }
+  ]
+}

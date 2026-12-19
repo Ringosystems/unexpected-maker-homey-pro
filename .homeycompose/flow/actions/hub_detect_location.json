@@ -1,0 +1,15 @@
+{
+  "title": {
+    "en": "Detect the location and time zone"
+  },
+  "hint": {
+    "en": "The hub looks up its location on the internet, to run its schedules at the right time."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=hub"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "mdns-sd",
+  "mdns-sd": {
+    "name": "http",
+    "protocol": "tcp"
+  },
+  "id": "{{name}}",
+  "conditions": [
+    [
+      {
+        "field": "txt.vendor",
+        "match": {
+          "type": "string",
+          "value": "unexpectedmaker"
+        }
+      },
+      {
+        "field": "txt.model",
+        "match": {
+          "type": "string",
+          "value": "smart-usb-hub"
+        }
+      }
+    ],
+    [
+      {
+        "field": "name",
+        "match": {
+          "type": "regex",
+          "value": "usb-?hub"
+        }
+      }
+    ]
+  ]
+}

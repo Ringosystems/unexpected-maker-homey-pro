@@ -1,0 +1,39 @@
+{
+  "title": {
+    "en": "Set the web page theme"
+  },
+  "titleFormatted": {
+    "en": "Set the web page theme to [[theme]]"
+  },
+  "hint": {
+    "en": "Changes how the web page of the hub looks."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=hub"
+    },
+    {
+      "name": "theme",
+      "type": "dropdown",
+      "title": {
+        "en": "Theme"
+      },
+      "values": [
+        {
+          "id": "light",
+          "title": {
+            "en": "Light"
+          }
+        },
+        {
+          "id": "dark",
+          "title": {
+            "en": "Dark"
+          }
+        }
+      ]
+    }
+  ]
+}

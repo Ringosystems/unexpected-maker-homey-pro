@@ -19,6 +19,19 @@ These settings are shared by the hub and all of its ports. Change them on one de
 | Update interval | How often Homey reads the hub: 5 to 300 seconds, normally 10. Something plugged in or unplugged is noticed at the next update. |
 | Fixed address | Leave this empty. Only enter an IP address or hostname when the hub is on another network. |
 
+## Update the firmware of the hub
+
+1. Open the settings of the **Smart USB Hub** device and go to **Maintenance actions**.
+2. Choose **Check for firmware updates**. Homey shows the result in the Timeline.
+3. Choose **Install the firmware update**. The hub and its ports are unavailable until it is finished.
+4. Homey tells you in the Timeline whether it worked.
+
+The hub restarts, so everything plugged into it loses power for a moment. Homey turns the ports that were on back on. Make sure that nothing is being saved to a USB drive, and keep the hub powered during the update.
+
+Homey compares the SHA-256 hash of the download with the one shown on the official release. It installs nothing when they differ, or when no hash is published.
+
+If the update is interrupted, the hub keeps its current firmware and you can try again. If the hub does not come back, disconnect it from power and connect it again. As a last resort, install the firmware with a USB cable, as Unexpected Maker describes.
+
 ## Homey does not find the hub
 
 1. Check that the hub has power and is connected to Wi-Fi. Its web page should open at `http://usb-hub.local`.

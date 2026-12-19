@@ -5,6 +5,7 @@ Controls the six-port Smart USB Hub by Unexpected Maker from Homey Pro, over you
 - Add the hub, and each USB port you want to use, as its own device.
 - Switch ports, power-cycle them, and see their power, current and voltage.
 - Start Flows when something is plugged in or unplugged.
+- Check for new hub firmware, and install it over Wi-Fi.
 - Hubs are found automatically, and found again when their IP address changes.
 
 ## Requirements
@@ -28,6 +29,7 @@ Run the last command in this folder. Then add the hub and its ports in the Homey
 ## Good to know
 
 - The hub has no password or encryption. Anyone on your network can control it, so only use it on a network you trust, and never open it to the internet.
+- Once a day Homey asks GitHub whether there is new firmware. You can turn this off in the settings of the hub.
 - A port supplies at most 5 V at 680 mA (3.4 W). A stronger power adapter does not change that.
 - Deleting a device in Homey does not switch off the port or change the schedules on the hub.
 

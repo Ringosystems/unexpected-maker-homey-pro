@@ -1,0 +1,3 @@
+# The linter needs LF, also in a checkout on Windows.
+* text=auto eol=lf
+*.png binary

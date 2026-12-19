@@ -17,6 +17,7 @@ Homey adds its own cards for turning a port on and off, for power, current and v
 
 | Kind | Card | Notes |
 |---|---|---|
+| When | New firmware is available | Starts once for every new version, with the version as a tag. |
 | Then | Turn all ports on | Also affects ports you did not add to Homey. |
 | Then | Turn all ports off | Also affects ports you did not add to Homey. |
 | Then | Power-cycle all ports | Ports that are off stay off. |

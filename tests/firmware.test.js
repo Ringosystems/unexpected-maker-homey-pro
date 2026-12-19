@@ -13,7 +13,12 @@ const {
 } = require('./support/MockUpdate');
 
 const FAST_UPDATE = {
-  inviteMs: 60, inviteAttempts: 3, connectMs: 300, chunkMs: 250, finishMs: 300, restartPollMs: 15, restartMs: 700, oldFirmwareMs: 200,
+  restartPollMs: 15,
+  restartMs: 700,
+  oldFirmwareMs: 200,
+  upload: {
+    inviteMs: 60, inviteAttempts: 3, connectMs: 300, chunkMs: 250, finishMs: 300,
+  },
 };
 
 async function prepare(t, { from = '2.2.0', on = [1, 2, 3], ...options } = {}) {
@@ -29,7 +34,14 @@ async function prepare(t, { from = '2.2.0', on = [1, 2, 3], ...options } = {}) {
   const port = await connected(await app.addPort(MAC, hub.host, 2));
   const messages = app.homey.notifications.sent;
   return {
-    hub, app, updates, github, device, port, messages, image,
+    hub,
+    app,
+    updates,
+    github,
+    device,
+    port,
+    messages,
+    image,
     check: () => device.userSets('button.check_firmware', true),
     install: () => device.userSets('button.install_firmware', true),
     finished: () => until(() => !device.updater.installing, 'the installation to finish'),

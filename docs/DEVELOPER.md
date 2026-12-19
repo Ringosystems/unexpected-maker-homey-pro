@@ -21,6 +21,10 @@ homey app run        # run on your Homey with live logs
 | `lib/HubManager.js` | Finds hubs and owns one connection per hub |
 | `lib/HubConnection.js` | Polling, switching, power-cycling and settings of one hub |
 | `lib/HubClient.js` | HTTP requests, with a time limit on each |
+| `lib/FirmwareUpdater.js` | Checks for new firmware, and installs it when the user asks |
+| `lib/FirmwareReleases.js` | Finds, downloads and verifies the published firmware |
+| `lib/firmwareImage.js` | Takes the app out of the published file, and checks it |
+| `lib/firmwareUpload.js` | Sends the app to the hub over Wi-Fi |
 | `lib/parse.js` | Checks and converts the replies of the hub |
 | `lib/HubDevice.js`, `lib/HubDriver.js` | Shared code of both drivers, including pairing |
 | `drivers/hub`, `drivers/port` | What is specific to the hub and to a port |
@@ -31,6 +35,8 @@ homey app run        # run on your Homey with live logs
 - **All devices of a hub share one connection.** Requests run one at a time. This limits the load on the hub, and a poll can not overwrite a switch action with older data.
 - **The hub is found with mDNS-SD** (`_http._tcp`). Firmware 2.3.0 and later adds `vendor` and `model` TXT records. For older firmware the app matches the name, and then checks the API before it offers the hub.
 - **Power-cycles are saved** in the app settings before the power goes off. After a restart the app still turns the port back on.
+- **Firmware is verified by hash, not by signature.** Unexpected Maker does not sign its releases. The app compares the download with the SHA-256 hash that GitHub publishes for the release, and has the hashes of the releases up to 2.3.0 built in. This does not protect against a malicious release by someone who takes over the GitHub account.
+- **Homey's own device updates page is not used**, because it only supports Zigbee, Z-Wave and Matter.
 - **Units:** the hub reports mA and mW, and the app converts them to A and W. A missing measurement becomes empty, never zero.
 
 ## Tests
@@ -44,4 +50,5 @@ Check on real hardware before a release:
 3. Plug in and unplug a device, and check that the Flow cards start.
 4. Power-cycle for 3 and for 30 seconds. Restart the app during the 30 seconds.
 5. Take the hub off the network for a minute, and give it another IP address.
-6. Export the schedules, import them, and check them on the web page of the hub.
+6. Put older firmware on the hub with a USB cable and update it from Homey. Compare the ports and settings before and after. Repeat it, and disconnect the hub from the network halfway.
+7. Export the schedules, import them, and check them on the web page of the hub.

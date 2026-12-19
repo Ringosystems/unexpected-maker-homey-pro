@@ -5,5 +5,6 @@ README.md
 tsconfig.json
 tsconfig.eslint.json
 .gitignore
+.gitattributes
 package-lock.json
 *.zip

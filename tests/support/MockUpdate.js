@@ -71,6 +71,16 @@ async function acceptUpdates(hub, { fault = '', ignoreInvitations = 0 } = {}) {
   const udp = dgram.createSocket('udp4');
   let busy = false;
 
+  async function restart(image) {
+    await hub.stop();
+    if (fault === 'gone') return;
+    for (const port of hub.ports) port.enabled = port.mode === 'boot';
+    if (fault !== 'rollback') hub.firmware = /\d+\.\d+\.\d+(?=\0)/.exec(image.toString('latin1'))[0];
+    setTimeout(() => {
+      hub.start().catch(() => {});
+    }, 40);
+  }
+
   udp.on('message', (message, from) => {
     updates.invitations += 1;
     if (busy || fault === 'silent' || updates.invitations <= ignoreInvitations) return;
@@ -104,14 +114,6 @@ async function acceptUpdates(hub, { fault = '', ignoreInvitations = 0 } = {}) {
       restart(image).catch(() => {});
     });
   });
-
-  async function restart(image) {
-    await hub.stop();
-    if (fault === 'gone') return;
-    for (const port of hub.ports) port.enabled = port.mode === 'boot';
-    if (fault !== 'rollback') hub.firmware = /\d+\.\d+\.\d+(?=\0)/.exec(image.toString('latin1'))[0];
-    setTimeout(() => hub.start(), 40);
-  }
 
   await new Promise((resolve) => {
     udp.bind(0, hub.host, () => resolve(undefined));

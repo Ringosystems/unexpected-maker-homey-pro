@@ -155,6 +155,37 @@ test.describe('firmware updates', { concurrency: true }, () => {
     await ctx.finished();
   });
 
+  test('are shown on the device page', async (t) => {
+    const ctx = await prepare(t);
+    const shown = () => [ctx.device.values.hub_firmware, ctx.device.values.hub_update_available];
+    assert.deepEqual(shown(), ['2.2.0', false]);
+    await ctx.check();
+    assert.deepEqual(shown(), ['2.2.0 → 2.4.0', true]);
+    await ctx.install();
+    await ctx.finished();
+    await until(() => ctx.device.available, 'the device to return');
+    await until(() => !ctx.device.values.hub_update_available, 'the update to disappear');
+    assert.deepEqual(shown(), ['2.4.0 (up to date)', false]);
+    // Older firmware, installed with a USB cable.
+    ctx.hub.firmware = '2.1.0';
+    await until(async () => {
+      await ctx.device.hub.poll();
+      return ctx.device.values.hub_update_available;
+    }, 'the update to be offered again');
+    assert.deepEqual(shown(), ['2.1.0 → 2.4.0', true]);
+  });
+
+  test('hubs from older versions of the app get the update section', async (t) => {
+    const { app, hub } = await setup(t);
+    const device = await app.addHub(MAC, hub.host);
+    const install = 'button.install_firmware';
+    for (const id of ['hub_firmware', 'hub_update_available']) delete device.values[id];
+    device.options[install].maintenanceAction = true;
+    await device.addFirmwareCapabilities();
+    assert.ok(device.hasCapability('hub_firmware') && device.hasCapability('hub_update_available'));
+    assert.equal(device.getCapabilityOptions(install).maintenanceAction, false);
+  });
+
   test('a daily check can be turned off', async (t) => {
     const ctx = await prepare(t);
     const count = ctx.app.homey.timers.size;

@@ -36,7 +36,7 @@ homey app run        # run on your Homey with live logs
 - **The hub is found with mDNS-SD** (`_http._tcp`). Firmware 2.3.0 and later adds `vendor` and `model` TXT records. For older firmware the app matches the name, and then checks the API before it offers the hub.
 - **Power-cycles are saved** in the app settings before the power goes off. After a restart the app still turns the port back on.
 - **Firmware is verified by hash, not by signature.** Unexpected Maker does not sign its releases. The app compares the download with the SHA-256 hash that GitHub publishes for the release, and has the hashes of the releases up to 2.3.0 built in. This does not protect against a malicious release by someone who takes over the GitHub account.
-- **Homey's own device updates page is not used**, because it only supports Zigbee, Z-Wave and Matter.
+- **Homey's own device updates page is not used**, because it only supports Zigbee, Z-Wave and Matter. The hub shows its updates on its own device page until Homey allows this for Wi-Fi devices, which is requested in [homey-apps-sdk-issues #507](https://github.com/athombv/homey-apps-sdk-issues/issues/507).
 - **Units:** the hub reports mA and mW, and the app converts them to A and W. A missing measurement becomes empty, never zero.
 
 ## Tests

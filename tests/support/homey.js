@@ -38,7 +38,7 @@ class Device extends SimpleClass {
       .map(({ id, value }) => [id, value]);
     this.homey = homey;
     this.driver = { manifest };
-    this.options = {};
+    this.options = structuredClone(manifest.capabilitiesOptions ?? {});
     this.data = data;
     this.settings = { ...Object.fromEntries(defaults), ...settings };
     this.store = { ...store };
@@ -79,6 +79,11 @@ class Device extends SimpleClass {
 
   async addCapability(id) {
     this.values[id] = null;
+  }
+
+  getCapabilityOptions(id) {
+    if (!(id in this.values)) throw new Error(`Invalid capability: ${id}`);
+    return this.options[id] ?? {};
   }
 
   async setCapabilityOptions(id, options) {

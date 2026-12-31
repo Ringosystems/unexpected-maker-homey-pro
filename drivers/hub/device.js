@@ -4,14 +4,16 @@ const FirmwareUpdater = require('../../lib/FirmwareUpdater');
 const HubDevice = require('../../lib/HubDevice');
 const { withTranslatedErrors } = require('../../lib/translateError');
 
-const FIRMWARE_BUTTONS = ['button.check_firmware', 'button.install_firmware'];
+const FIRMWARE_CAPABILITIES = [
+  'hub_firmware', 'hub_update_available', 'button.check_firmware', 'button.install_firmware',
+];
 
 class SmartHubDevice extends HubDevice {
 
   async onInit() {
-    await this.addFirmwareButtons();
-    await super.onInit();
+    await this.addFirmwareCapabilities();
     this.updater = new FirmwareUpdater(this, /** @type {any} */ (this.homey.app).firmware);
+    await super.onInit();
     this.registerCapabilityListener('button.check_firmware', withTranslatedErrors(this.homey, async () => {
       await this.updater.check({ manual: true });
     }));
@@ -32,12 +34,16 @@ class SmartHubDevice extends HubDevice {
     if (this.hub.online === false) this.onDisconnected();
   }
 
-  /** Hubs that were added before version 1.1.0 do not have these yet. */
-  async addFirmwareButtons() {
-    for (const id of FIRMWARE_BUTTONS.filter((button) => !this.hasCapability(button))) {
+  /** Hubs that were added before version 1.2.0 do not have all of these yet. */
+  async addFirmwareCapabilities() {
+    const options = this.driver.manifest.capabilitiesOptions;
+    for (const id of FIRMWARE_CAPABILITIES.filter((capability) => !this.hasCapability(capability))) {
       await this.addCapability(id);
-      await this.setCapabilityOptions(id, this.driver.manifest.capabilitiesOptions[id]);
+      if (options[id]) await this.setCapabilityOptions(id, options[id]);
     }
+    // In version 1.1.0 this button was a maintenance action, hidden in the device settings.
+    const button = 'button.install_firmware';
+    if (this.getCapabilityOptions(button).maintenanceAction) await this.setCapabilityOptions(button, options[button]);
   }
 
   async onSettings(event) {
@@ -57,6 +63,7 @@ class SmartHubDevice extends HubDevice {
       measure_signal_strength: hub.signal,
       hub_ports_on: ports.filter((port) => port.on).length,
       hub_uptime: hub.uptime,
+      ...this.updater.getStatus(),
     });
     await this.applyPowerWarning();
     await this.updateInformation({

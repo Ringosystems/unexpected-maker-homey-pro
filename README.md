@@ -44,4 +44,4 @@ Run the last command in this folder. Then add the hub and its ports in the Homey
 
 The code is available under the [MIT licence](LICENSE).
 
-The product images and icons were made from the case, circuit board and logo files that Unexpected Maker publishes in [um_smart_usb_hub_6](https://github.com/UnexpectedMaker/um_smart_usb_hub_6) under CERN-OHL-S v2. The name and logo belong to Unexpected Maker. This app is made by Ringo Systems and is not an official product of Unexpected Maker or Athom.
+The product images and icons were made from the case, circuit board and logo files that Unexpected Maker publishes in [um_smart_usb_hub_6](https://github.com/UnexpectedMaker/um_smart_usb_hub_6) under CERN-OHL-S v2. The name and logo belong to Unexpected Maker. They are used with permission and are not covered by the MIT licence. This app is made by RingoSystems and is not an official product of Unexpected Maker or Athom.

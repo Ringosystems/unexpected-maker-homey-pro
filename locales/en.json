@@ -5,11 +5,13 @@
     "schedule_none": "None",
     "schedule_on": "On, __time__",
     "schedule_off": "Off, __time__",
+    "firmware_latest": "__version__ (up to date)",
+    "firmware_update": "__installed__ → __version__",
     "updating": "Installing new firmware: __progress__%. Do not disconnect the hub."
   },
   "notifications": {
     "restore_failed": "**USB port __port__** could not be turned back on after a power-cycle. Homey keeps trying.",
-    "firmware_available": "Firmware **__version__** is available for **__name__**. You can install it from the maintenance actions in the device settings.",
+    "firmware_available": "Firmware **__version__** is available for **__name__**. Open the device and press Install update. The hub restarts, so its ports lose power for a moment.",
     "firmware_up_to_date": "**__name__** has the newest firmware (__version__).",
     "firmware_installed": "**__name__** now runs firmware **__version__**.",
     "firmware_failed": "Firmware __version__ could not be installed on **__name__**. __reason__"

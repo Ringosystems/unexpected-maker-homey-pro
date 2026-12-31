@@ -15,6 +15,8 @@
     "measure_signal_strength",
     "hub_uptime",
     "alarm_connectivity",
+    "hub_firmware",
+    "hub_update_available",
     "button.check_firmware",
     "button.install_firmware"
   ],
@@ -46,13 +48,13 @@
         "en": "Check for firmware updates"
       },
       "desc": {
-        "en": "Looks up the newest firmware that Unexpected Maker has published. Homey shows the result in the Timeline."
+        "en": "Looks up the newest firmware that Unexpected Maker has published. Homey shows the result on the device page and in the Timeline."
       }
     },
     "button.install_firmware": {
-      "maintenanceAction": true,
+      "maintenanceAction": false,
       "title": {
-        "en": "Install the firmware update"
+        "en": "Install update"
       },
       "desc": {
         "en": "Check for firmware updates first. The hub restarts, so everything plugged into it loses power for a moment. Make sure that nothing is being saved to a USB drive."

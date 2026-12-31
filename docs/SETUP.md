@@ -21,10 +21,11 @@ These settings are shared by the hub and all of its ports. Change them on one de
 
 ## Update the firmware of the hub
 
-1. Open the settings of the **Smart USB Hub** device and go to **Maintenance actions**.
-2. Choose **Check for firmware updates**. Homey shows the result in the Timeline.
-3. Choose **Install the firmware update**. The hub and its ports are unavailable until it is finished.
-4. Homey tells you in the Timeline whether it worked.
+Homey looks for new firmware once a day. To look right away, open the settings of the **Smart USB Hub** device, go to **Maintenance actions** and choose **Check for firmware updates**.
+
+1. Open the **Smart USB Hub** device. **Firmware** shows the installed version and, when there is an update, the new version. **Update available** then says yes.
+2. Press **Install update**. The hub and its ports are unavailable until it is finished.
+3. Homey tells you in the Timeline whether it worked.
 
 The hub restarts, so everything plugged into it loses power for a moment. Homey turns the ports that were on back on. Make sure that nothing is being saved to a USB drive, and keep the hub powered during the update.
 

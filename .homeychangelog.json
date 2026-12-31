@@ -4,5 +4,8 @@
   },
   "1.1.0": {
     "en": "Homey can now tell you about new firmware for your hub, and install it."
+  },
+  "1.2.0": {
+    "en": "The page of your hub now shows its firmware version, whether an update is available, and a button to install it."
   }
 }

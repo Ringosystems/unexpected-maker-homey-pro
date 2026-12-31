@@ -63,6 +63,7 @@ Run the last command in this folder. Then add the hub and its ports in the Homey
 
 ## Documentation
 
+- [Features and Flows](docs/Features-and-Flows.pdf): an illustrated overview with five example Flows (PDF, 3 pages)
 - [Setup](docs/SETUP.md): adding devices, and what to do when something does not work
 - [Flows](docs/FLOWS.md): all Flow cards, with examples
 - [Hub API](docs/API-COVERAGE.md): which parts of the hub's API the app uses

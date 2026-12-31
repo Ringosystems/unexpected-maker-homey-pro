@@ -10,5 +10,8 @@
   },
   "1.2.1": {
     "en": "Adding devices is clearer: Homey now guides you to add your hub first, and then its ports."
+  },
+  "1.2.2": {
+    "en": "The pictures now show the blue port lights of the real hub."
   }
 }

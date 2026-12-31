@@ -6,7 +6,7 @@
 <div id="options" hidden>
   <button class="homey-button-primary-full" id="retry" type="button" data-i18n="pair.retry"></button>
 
-  <form class="homey-form" id="form" novalidate>
+  <form class="homey-form" id="form" novalidate hidden>
     <div class="homey-form-group">
       <label class="homey-form-label" for="address" data-i18n="pair.address"></label>
       <input class="homey-form-input" id="address" type="text" inputmode="url" placeholder="192.168.1.20"
@@ -16,7 +16,10 @@
   </form>
 </div>
 
+<button class="homey-button-primary-full" id="close" type="button" data-i18n="pair.close" hidden></button>
+
 <style>
+  [hidden] { display: none !important; }
   #form { margin-top: 32px; }
 </style>
 
@@ -25,34 +28,43 @@
     var title = document.getElementById('title');
     var message = document.getElementById('message');
     var options = document.getElementById('options');
+    var form = document.getElementById('form');
+    var close = document.getElementById('close');
     var address = document.getElementById('address');
 
-    function show(titleKey, messageText, showOptions) {
+    function show(titleKey, messageText) {
       title.textContent = Homey.__(titleKey);
       message.textContent = messageText;
-      options.hidden = !showOptions;
     }
 
     function handle(result) {
-      if (result.available > 0) {
-        Homey.showView('list_devices');
-      } else if (result.hubs > 0) {
-        show('pair.all_added_title', Homey.__('pair.all_added'), true);
-      } else {
-        show('pair.not_found_title', Homey.__('pair.not_found'), true);
+      if (result.status === 'found') {
+        Homey.showView(result.view);
+        return;
       }
+      show('pair.' + result.status + '_title', Homey.__('pair.' + result.status));
+      // Without a hub there is nothing to search for: the user has to start again with the hub.
+      close.hidden = result.status !== 'hub_first';
+      options.hidden = result.status === 'hub_first';
+      form.hidden = result.status !== 'not_found' && result.status !== 'all_added';
     }
 
     function search() {
-      show('pair.title', Homey.__('pair.searching'), false);
+      show('pair.title', Homey.__('pair.searching'));
+      options.hidden = true;
       Homey.emit('search').then(handle).catch(function (err) {
-        show('pair.not_found_title', err.message || String(err), true);
+        show('pair.failed_title', err.message || String(err));
+        options.hidden = false;
       });
     }
 
+    close.addEventListener('click', function () {
+      Homey.done();
+    });
+
     document.getElementById('retry').addEventListener('click', search);
 
-    document.getElementById('form').addEventListener('submit', function (event) {
+    form.addEventListener('submit', function (event) {
       event.preventDefault();
       address.blur();
       Homey.showLoadingOverlay();

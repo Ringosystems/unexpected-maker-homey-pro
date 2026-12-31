@@ -36,7 +36,14 @@ test('every error has a message, and every message is used', () => {
 test('both drivers share the same pairing view, with texts that exist', () => {
   const view = read('drivers/hub/pair/search.html');
   assert.equal(view, read('drivers/port/pair/search.html'));
-  for (const [, key] of view.matchAll(/'?"?pair\.(\w+)/g)) assert.ok(locale.pair[key], key);
+  const statuses = ['all_added', 'not_found', 'ports_added', 'hub_first', 'hub_offline'];
+  const drivers = read('drivers/hub/driver.js') + read('drivers/port/driver.js');
+  for (const status of statuses) assert.ok(drivers.includes(`'${status}'`), status);
+  const used = [
+    'port', ...statuses, ...statuses.map((status) => `${status}_title`),
+    ...[...(view + read('drivers/hub/pair/add_hub.html')).matchAll(/pair\.(\w+)/g)].map(([, key]) => key),
+  ];
+  assert.deepEqual([...new Set(used)].sort(), Object.keys(locale.pair).sort());
 });
 
 test('addresses are cleaned up and checked', () => {

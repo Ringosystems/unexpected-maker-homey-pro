@@ -1,6 +1,6 @@
 {
   "name": "com.ringosystems.unexpectedmakerhub",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Homey Pro app for the Smart USB Hub by Unexpected Maker",
   "license": "MIT",

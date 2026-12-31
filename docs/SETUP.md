@@ -2,13 +2,15 @@
 
 ## Add your hub and ports
 
-1. Connect the hub to your Wi-Fi with its own setup page, if you have not done so yet.
-2. In the Homey app, add a new device, choose **Unexpected Maker**, and then **USB Port**.
-3. Homey searches your network. Select the ports you want to use and add them.
-4. Give each port the name of what is plugged into it.
-5. Optionally add **Smart USB Hub** in the same way. It shows the total power, temperature, humidity and Wi-Fi signal, and has the Flow cards that control all ports together.
+Add the hub first, and then its ports.
 
-You can add more ports later. Ports you already added are not listed again.
+1. Connect the hub to your Wi-Fi with its own setup page, if you have not done so yet.
+2. In the Homey app, add a new device, choose **Unexpected Maker**, and then **Smart USB Hub**.
+3. Homey searches your network. Add your hub when it is found. It shows the total power, temperature, humidity and Wi-Fi signal, and has the Flow cards that control all ports together.
+4. Add a new device again, and now choose **USB Port**. Select the ports you want to use and add them.
+5. Give each port the name of what is plugged into it.
+
+You can add more ports later. Ports you already added are not listed again. If you choose **USB Port** before the hub was added, Homey asks you to add the hub first.
 
 ## Device settings
 

@@ -1,0 +1,63 @@
+<header class="homey-header">
+  <h1 class="homey-title" id="title" data-i18n="pair.found_title"></h1>
+  <p class="homey-subtitle" id="message" data-i18n="pair.found"></p>
+</header>
+
+<div id="hubs"></div>
+
+<div id="next" hidden>
+  <ol>
+    <li data-i18n="pair.next_step_1"></li>
+    <li data-i18n="pair.next_step_2"></li>
+    <li data-i18n="pair.next_step_3"></li>
+  </ol>
+  <button class="homey-button-primary-full" id="done" type="button" data-i18n="pair.done"></button>
+</div>
+
+<style>
+  [hidden] { display: none !important; }
+  #hubs button { margin-bottom: 12px; }
+  #next ol { margin: 0 0 32px; padding-left: 24px; line-height: 1.6; }
+</style>
+
+<script type="application/javascript">
+  (function () {
+    var hubs = document.getElementById('hubs');
+    var next = document.getElementById('next');
+
+    function fail(err) {
+      Homey.hideLoadingOverlay();
+      Homey.alert(err.message || String(err), 'error');
+    }
+
+    function add(device) {
+      Homey.showLoadingOverlay();
+      Homey.createDevice(device).then(function () {
+        Homey.hideLoadingOverlay();
+        hubs.hidden = true;
+        next.hidden = false;
+        document.getElementById('title').textContent = Homey.__('pair.added_title');
+        document.getElementById('message').textContent = Homey.__('pair.added');
+      }).catch(fail);
+    }
+
+    document.getElementById('done').addEventListener('click', function () {
+      Homey.done();
+    });
+
+    Homey.emit('list_devices').then(function (devices) {
+      devices.forEach(function (device) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'homey-button-primary-full';
+        button.textContent = Homey.__('pair.add_hub', {
+          name: devices.length > 1 ? device.name + ' (' + device.store.address + ')' : device.name,
+        });
+        button.addEventListener('click', function () {
+          add(device);
+        });
+        hubs.appendChild(button);
+      });
+    }).catch(fail);
+  })();
+</script>

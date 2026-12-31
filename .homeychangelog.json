@@ -7,5 +7,8 @@
   },
   "1.2.0": {
     "en": "The page of your hub now shows its firmware version, whether an update is available, and a button to install it."
+  },
+  "1.2.1": {
+    "en": "Adding devices is clearer: Homey now guides you to add your hub first, and then its ports."
   }
 }

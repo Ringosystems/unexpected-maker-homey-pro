@@ -245,6 +245,8 @@ async function startApp({ port, settings, timing = FAST } = {}) {
     drivers[id].homey = homey;
   }
 
+  homey.drivers = { getDriver: (id) => drivers[id] };
+
   const devices = [];
   const add = async (driver, options) => {
     const DeviceClass = require(path.join(ROOT, 'drivers', driver, 'device.js'));

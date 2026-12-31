@@ -8,6 +8,34 @@ Controls the six-port Smart USB Hub by Unexpected Maker from Homey Pro, over you
 - Check for new hub firmware, and install it over Wi-Fi.
 - Hubs are found automatically, and found again when their IP address changes.
 
+## Flow cards
+
+The app adds 16 Flow cards. [Flows](docs/FLOWS.md) explains them and has examples.
+
+**USB Port**
+
+- **When** A device was plugged in
+- **When** The device was unplugged
+- **And** A device is / is not plugged in
+- **Then** Power-cycle, with 1 to 120 seconds off
+- **Then** Set the power mode
+- **Then** Flash the port light
+
+**Smart USB Hub**
+
+- **When** New firmware is available
+- **Then** Turn all ports on
+- **Then** Turn all ports off
+- **Then** Power-cycle all ports
+- **Then** Set which ports turn on at startup
+- **Then** Detect the location and time zone
+- **Then** Set the web page theme
+- **Then** Export the schedules
+- **Then** Import schedules (Advanced Flow only)
+- **Then** Apply hub settings (Advanced Flow only)
+
+Homey adds its own cards for turning a port on and off, for its power, current and voltage, and for the overcurrent alarm.
+
 ## Requirements
 
 - Homey Pro with Homey 12.9.0 or later.

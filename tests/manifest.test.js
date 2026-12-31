@@ -78,6 +78,19 @@ test('the store text is plain text without links', () => {
   assert.ok(text.trim().split(/\n\s*\n/).length <= 2);
 });
 
+test('the README and the Flow documentation list every Flow card', () => {
+  const { flow } = JSON.parse(read('app.json'));
+  const cards = Object.values(flow).flat();
+  for (const file of ['README.md', 'docs/FLOWS.md']) {
+    const text = read(file);
+    for (const { title } of cards) {
+      const name = title.en.replace(/!\{\{(.+?)\|(.+?)\}\}/, '$1 / $2');
+      assert.ok(text.includes(name), `${file} does not list "${name}"`);
+    }
+  }
+  assert.ok(read('README.md').includes(`adds ${cards.length} Flow cards`));
+});
+
 test('the Homey CLI does not mistake this for a TypeScript app', () => {
   // With this dependency the CLI compiles the app, which fails without `npm install`.
   assert.equal(JSON.parse(read('package.json')).devDependencies.typescript, undefined);
